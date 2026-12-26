@@ -85,7 +85,7 @@ export type Settings = {
   engine: 'ultron' | 'browser' | 'kokoro';
   browserVoice: string; // '' = best British voice available
   kokoroVoice: string;
-  ultronVoice: string;
+  ultronVoice?: string;
   rate: number;
   model: 'ultron-free' | 'qwen3.5:2b';
   replyStyle: 'short' | 'detailed';
