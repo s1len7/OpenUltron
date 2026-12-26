@@ -109,7 +109,7 @@ const DEFAULTS: Settings = {
   rate: 1.05,
   model: 'ultron-free',
   replyStyle: 'short',
-  callMe: '주인님',
+  callMe: '님',
   creator: '',
   autoListen: false,
   wakeWord: false,
