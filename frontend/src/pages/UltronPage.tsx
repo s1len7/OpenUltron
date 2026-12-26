@@ -2467,7 +2467,7 @@ export function UltronPage() {
                   <option value="en-US">English (US)</option>
                   <option value="hi-IN">Hindi (Ultron replies in Hindi)</option>
                   <option value="pt-BR">Português (Brasil)</option>
-              <option value="ko-KR">한국어</option>
+              <option value="ko-KR">Korean</option>
                 </select>
               </Tip>
             </label>
@@ -2483,7 +2483,14 @@ export function UltronPage() {
               </Tip>
             </label>
 
-            {settings.engine === 'browser' ? (
+            {settings.engine === 'ultron' ? (
+              <label>
+                Voice
+                <select value="ko-KR-InJoonNeural" disabled>
+                  <option value="ko-KR-InJoonNeural">InJoon — Korean male</option>
+                </select>
+              </label>
+            ) : settings.engine === 'browser' ? (
               <label>
                 Voice
                 <select value={settings.browserVoice} onChange={(e) => update({ browserVoice: e.target.value })}>
