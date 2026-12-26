@@ -24,10 +24,9 @@ jobs:
           npx -y npm@11.19.0 run build:tauri
       - name: Build APK
         working-directory: android
-        env:
-          NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/27.0.12077973
         run: |
           set -o pipefail
+          export NDK_HOME="$ANDROID_HOME/ndk/27.0.12077973"
           ../frontend/node_modules/.bin/tauri android build --apk --debug --target aarch64 > /tmp/build.log 2>&1 || { grep -iE 'error|failed|exception|not found|missing' /tmp/build.log | tail -30 | while IFS= read -r l; do echo "::error::$l"; done; exit 1; }
           tail -20 /tmp/build.log
       - name: List APK files
