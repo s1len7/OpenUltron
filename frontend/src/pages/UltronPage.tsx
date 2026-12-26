@@ -81,7 +81,7 @@ const isMaleVoice = (id: string) => id[1] === 'm';
 export type Settings = {
   accent: Accent;
   ears: 'browser' | 'whisper'; // browser = Edge/Chrome cloud recognition, live + fast
-  lang: 'en-IN' | 'en-GB' | 'en-US' | 'hi-IN' | 'pt-BR';
+  lang: 'en-IN' | 'en-GB' | 'en-US' | 'hi-IN' | 'pt-BR' | 'ko-KR';
   engine: 'ultron' | 'browser' | 'kokoro';
   browserVoice: string; // '' = best British voice available
   kokoroVoice: string;
@@ -102,14 +102,14 @@ export type Settings = {
 const DEFAULTS: Settings = {
   accent: 'ultron',
   ears: 'browser',
-  lang: 'en-IN',
+  lang: 'ko-KR',
   engine: 'ultron',
   browserVoice: '',
   kokoroVoice: 'bm_george',
   rate: 1.05,
   model: 'ultron-free',
   replyStyle: 'short',
-  callMe: 'sir',
+  callMe: '주인님',
   creator: '',
   autoListen: false,
   wakeWord: false,
@@ -117,7 +117,7 @@ const DEFAULTS: Settings = {
   pauseMs: 1600,
   bargeIn: true,
   look: 'orb',
-  orb: 'neural',
+  orb: 'classic',
 };
 
 const LOCAL_MODEL = 'qwen3.5:2b';
@@ -155,7 +155,7 @@ function loadSettings(): Settings {
     // An older build saved the humanoid as an orb style; it is a separate look now.
     if (saved.orb !== 'neural' && saved.orb !== 'classic') delete saved.orb;
     // Phone, once: everyone starts with the neural orb, then chooses their own default in Settings.
-    if (onPhone() && !saved.look) Object.assign(saved, { look: 'orb', orb: 'neural' });
+    saved.orb = 'classic';
     return { ...DEFAULTS, ...saved };
   } catch {
     return DEFAULTS;
@@ -298,7 +298,7 @@ export function UltronPage() {
   const closeSetup = () => (localStorage.setItem('ultron.setup', '1'), setSetup(null));
   // A thank-you note each time Ultron starts (a new window); one click closes it.
   const [upiSaid, setUpiSaid] = useState('');
-  const [support, setSupport] = useState(() => !onPhone() && !sessionStorage.getItem('ultron.support'));
+  const [support, setSupport] = useState(() => false);
   const closeSupport = () => (sessionStorage.setItem('ultron.support', '1'), setSupport(false));
   const [month, setMonth] = useState({ done: 0, days: 0 });
   const [cup, setCup] = useState(0);
@@ -2467,6 +2467,7 @@ export function UltronPage() {
                   <option value="en-US">English (US)</option>
                   <option value="hi-IN">Hindi (Ultron replies in Hindi)</option>
                   <option value="pt-BR">Português (Brasil)</option>
+              <option value="ko-KR">한국어</option>
                 </select>
               </Tip>
             </label>
