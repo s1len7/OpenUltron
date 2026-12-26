@@ -178,6 +178,15 @@ export function PhoneSettings(p: Props) {
                   {p.phoneVoices.filter((v) => /^en/i.test(v.lang)).map((v) => <option key={v.name} value={v.name}>{v.name} · {v.lang}</option>)}
                 </select>
               </label>
+            ) : s.engine === 'ultron' ? (
+              <label>
+                Voice
+                <select value={s.ultronVoice} onChange={(e) => update({ ultronVoice: e.target.value })}>
+                  <option value="ko-KR-InJoonNeural">InJoon — Korean male</option>
+                  <option value="ko-KR-HyunsuMultilingualNeural">Hyunsu — Korean male</option>
+                  <option value="ko-KR-SunHiNeural">SunHi — Korean female</option>
+                </select>
+              </label>
             ) : (
               <label>
                 Voice
