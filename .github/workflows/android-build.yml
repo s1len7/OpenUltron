@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
     paths: ['frontend/**', 'android/**', '.github/workflows/android-build.yml']
+permissions:
+  contents: write
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -35,3 +37,10 @@ jobs:
         with:
           name: ultron-apk
           path: '**/*.apk'
+      - name: Publish release APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          apk=$(find . -name '*.apk' | head -1)
+          cp "$apk" Ultron-ko.apk
+          gh release create ko-latest Ultron-ko.apk --title "Ultron Korean APK" --notes "Korean UI build" || gh release upload ko-latest Ultron-ko.apk --clobber
