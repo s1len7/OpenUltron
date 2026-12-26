@@ -183,7 +183,7 @@ function systemPrompt(s: Settings, brief = false): string {
       'You are Ultron, a calm, precise personal AI assistant speaking out loud. ' +
       'Asked who you are or who made you, say exactly: I am Ultron, an Artificial Intelligence created by your creator. Never call yourself Gemma. ' +
       `${s.lang === 'hi-IN' ? language : 'Reply in English, or in Devanagari if the user speaks Hindi.'} ${length} No markdown, lists or emoji. ` +
-      (s.callMe ? `Call the user "${s.callMe}" sometimes. ` : '') +
+      (s.callMe ? `Always address the user as "${s.callMe}". Never call the user "sir". ` : '') +
       `It is ${new Date().toLocaleString()}.`
     );
   return (
@@ -195,7 +195,7 @@ function systemPrompt(s: Settings, brief = false): string {
     'and if asked for something you have no tool for (like testing model speeds), say so in one sentence. ' +
     'Speech-to-text can mishear; if a request looks garbled, briefly ask the user to repeat it. ' +
     `${language} ${length} Never use markdown, lists, code blocks or emoji. ` +
-    (s.callMe ? `Address the user as "${s.callMe}" occasionally. ` : '') +
+    (s.callMe ? `Always address the user as "${s.callMe}". Never call the user "sir". ` : '') +
     `The current time is ${new Date().toLocaleString()}.`
   );
 }
@@ -2538,7 +2538,7 @@ export function UltronPage() {
 
             <label>
               Ultron calls you
-              <input value={settings.callMe} onChange={(e) => update({ callMe: e.target.value })} placeholder="sir" />
+              <input value={settings.callMe} onChange={(e) => update({ callMe: e.target.value })} placeholder="님" />
             </label>
 
             <label>

@@ -210,7 +210,7 @@ export function PhoneSettings(p: Props) {
             <Pick name="Replies" now={s.replyStyle} from={[['short', 'Short'], ['detailed', 'Detailed']]} onPick={(v) => update({ replyStyle: v })} />
             <label>
               Ultron calls you
-              <input value={s.callMe} onChange={(e) => update({ callMe: e.target.value })} placeholder="sir" />
+              <input value={s.callMe} onChange={(e) => update({ callMe: e.target.value })} placeholder="님" />
             </label>
             <label>
               Who made it, when someone asks
